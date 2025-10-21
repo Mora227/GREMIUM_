@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREMIUM - Revista Streetwear Medellín</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid #7f398e;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #e71f65;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #e71f65, #60c4df);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #7f398e 50%, #e71f65 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(96,196,223,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #60c4df, #e71f65, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        section {
+            padding: 5rem 5%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sobre {
+            background: #1a1a1a;
+        }
+
+        .sobre-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: #e71f65;
+            font-weight: 900;
+        }
+
+        .sobre-text p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .sobre-images img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #7f398e;
+        }
+
+        .sobre-images img:hover {
+            transform: scale(1.05);
+            border-color: #60c4df;
+        }
+
+        #portada {
+            background: linear-gradient(135deg, #7f398e 0%, #1a1a1a 100%);
+        }
+
+        .portada-container {
+            max-width: 1400px;
+            text-align: center;
+        }
+
+        .portada-container h2 {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            color: #60c4df;
+            font-weight: 900;
+        }
+
+        .portada-grid {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .portada-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #7f398e;
+            width: 100%;
+        }
+
+        .portada-item:hover {
+            transform: translateY(-10px);
+            border-color: #e71f65;
+        }
+
+        .portada-item img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+
+        .portada-info {
+            padding: 1.5rem;
+        }
+
+        .portada-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .portada-info p {
+            color: #60c4df;
+            font-size: 0.9rem;
+        }
+
+        #podcast {
+            background: #1a1a1a;
+        }
+
+        .podcast-container {
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .podcast-container h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: #e71f65;
+            font-weight: 900;
+        }
+
+        .podcast-player {
+            background: rgba(127, 57, 142, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #7f398e;
+        }
+
+        .podcast-episode {
+            margin-bottom: 2rem;
+        }
+
+        .podcast-episode h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .podcast-episode p {
+            color: #ffffff;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .soundcloud-embed {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .soundcloud-embed iframe {
+            width: 100%;
+            border: none;
+        }
+
+        #suscripcion {
+            background: linear-gradient(135deg, #1a1a1a 0%, #7f398e 100%);
+        }
+
+        .suscripcion-container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .suscripcion-container h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #60c4df;
+            font-weight: 900;
+        }
+
+        .suscripcion-container p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #7f398e;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e71f65;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #e71f65, #60c4df);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #1a1a1a;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 2px solid #7f398e;
+            color: #ffffff;
+        }
+
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .portada-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#inicio">INICIO</a></li>
+            <li><a href="#sobre">SOBRE</a></li>
+            <li><a href="#portada">EDICIONES</a></li>
+            <li><a href="#podcast">PODCAST</a></li>
+            <li><a href="#suscripcion">SUSCRIBIRSE</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div>
+            <h1>GREMIUM</h1>
+            <p>Cultura Streetwear de Medellín</p>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="sobre-content">
+            <div class="sobre-text">
+                <h2>La Calle Habla</h2>
+                <p>GREMIUM es más que una revista, es un movimiento que captura la esencia del streetwear en Medellín. Desde el arte urbano hasta la moda callejera, documentamos la cultura que late en cada esquina de nuestra ciudad.</p>
+                <p>Exploramos las historias detrás de cada tag, cada outfit, y cada esquina que define nuestra identidad urbana. Porque la calle es nuestro lienzo y la moda nuestra expresión.</p>
+            </div>
+            <div class="sobre-images">
+                <img src="https://i.postimg.cc/66nYjpmf/1.jpg" alt="Muro con graffiti y puerta">
+                <img src="https://i.postimg.cc/NGmpJjzz/2.jpg" alt="Hidrante urbano con stickers">
+                <img src="https://i.postimg.cc/KcBJq8HV/3.jpg" alt="Señal de tránsito intervenida">
+                <img src="https://i.postimg.cc/gc8NS2T7/4.jpg" alt="Artista creando graffiti">
+            </div>
+        </div>
+    </section>
+
+    <section id="portada">
+        <div class="portada-container">
+            <h2>Ediciones</h2>
+            <div class="portada-grid">
+                <div class="portada-item">
+                    <img src="https://i.postimg.cc/43Y1zfc1/PORTADA-Mesa-de-trabajo-1.png" alt="Edición 01">
+                    <div class="portada-info">
+                        <h3>Edición 01</h3>
+                        <p>Medellín es full street</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="podcast">
+        <div class="podcast-container">
+            <h2>Podcast</h2>
+            <div class="podcast-player">
+                <div class="podcast-episode">
+                    <h3>Streetwear Medellín: La Memoria de la Calle</h3>
+                    <p>Conversamos con artistas locales sobre cómo la calle influye en su trabajo y cómo el streetwear se ha convertido en una forma de expresión cultural en Medellín.</p>
+                </div>
+                <div class="soundcloud-embed">
+                    <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/maria-mercedes-rico-zabala/streetwear_medellin_la_memoria_de_la_calle&color=%23e71f65&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="suscripcion">
+        <div class="suscripcion-container">
+            <h2>Únete al Movimiento</h2>
+            <p>Recibe cada edición de GREMIUM directo a tu correo y mantente conectado con la cultura streetwear de Medellín</p>
+            <form id="subscribeForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Correo electrónico" required>
+                </div>
+                <button type="submit" class="submit-btn">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 GREMIUM Magazine. Medellín, Colombia.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        const form = document.getElementById('subscribeForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por suscribirte! Pronto recibirás nuestra primera edición.');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
